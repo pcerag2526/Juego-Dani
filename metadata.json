@@ -1,0 +1,6 @@
+{
+  "name": "Kawaii Claw & Impact",
+  "description": "Gachapón de peluches anime con máquina de garras, taquilla de personajes y combates de desplazamiento lateral con habilidades elementales, definitivas e impact frames.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

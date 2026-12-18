@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0C0F17;
+    color: #F1F5F9;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes popReveal {
+  0% { opacity: 0; transform: scale(0.4) translateY(24px); }
+  65% { opacity: 1; transform: scale(1.08) translateY(-6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes legendaryHalo {
+  0% { transform: rotate(0deg) scale(0.92); opacity: 0.75; }
+  50% { transform: rotate(180deg) scale(1.08); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.92); opacity: 0.75; }
+}
+
+@keyframes meteorFall {
+  0% { transform: translate(-180px, -220px) rotate(35deg) scaleX(0.4); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(180px, 220px) rotate(35deg) scaleX(1.4); opacity: 0; }
+}
+
+@keyframes starBurst {
+  0% { transform: scale(0.2); opacity: 0; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-pop-reveal {
+  animation: popReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-legendary-halo {
+  animation: legendaryHalo 6s linear infinite;
+}
+
+.animate-meteor-fall {
+  animation: meteorFall 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-burst {
+  animation: starBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pop-reveal,
+  .animate-legendary-halo,
+  .animate-meteor-fall,
+  .animate-star-burst {
+    animation: none;
+  }
+}
